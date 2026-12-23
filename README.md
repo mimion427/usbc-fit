@@ -116,6 +116,7 @@ PYTHONPATH=src python -m usbc_fit compare cases/demo/demo3-rev-a.json cases/demo
 `demo3-missing-baseline.json` 演示缺少安装基准时拒绝自动对比。
 
 已生成的离线报告样例在 [docs/reports/](docs/reports/)（直接双击 HTML 即可离线查看）。
+项目介绍视频（约 3 分 50 秒，含中文旁白）：[docs/media/usbc-fit-demo.mp4](docs/media/usbc-fit-demo.mp4)。
 
 ---
 

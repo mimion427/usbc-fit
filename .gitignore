@@ -9,3 +9,5 @@ build/
 .uv/
 .DS_Store
 Thumbs.db
+
+.video-build/
