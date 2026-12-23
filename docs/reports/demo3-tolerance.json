@@ -1,0 +1,473 @@
+{
+  "schema": "usbc-fit-result/v1",
+  "case": "演示 3c 公差临界",
+  "description": "d=0.50±0.05、s=0.51±0.03：d−s 跨越 0，必须给待复核，不能只按名义值报通过。",
+  "overall_status": "review",
+  "overall_label": "临界待复核",
+  "missing": [],
+  "invalid": [],
+  "unsupported": [],
+  "baseline": {
+    "d": {
+      "nominal": 0.5,
+      "lo": 0.45,
+      "hi": 0.55,
+      "tol": 0.05
+    },
+    "d_source": "assembly.d",
+    "wall_thickness": {
+      "nominal": 1.2,
+      "lo": 1.2,
+      "hi": 1.2,
+      "tol": 0.0
+    },
+    "opening": {
+      "shape": "rect",
+      "width": {
+        "nominal": 10.0,
+        "lo": 10.0,
+        "hi": 10.0,
+        "tol": 0.0
+      },
+      "height": {
+        "nominal": 4.2,
+        "lo": 4.2,
+        "hi": 4.2,
+        "tol": 0.0
+      },
+      "offset_x": {
+        "nominal": 0.1,
+        "lo": 0.1,
+        "hi": 0.1,
+        "tol": 0.0
+      },
+      "offset_y": {
+        "nominal": 0.05,
+        "lo": 0.05,
+        "hi": 0.05,
+        "tol": 0.0
+      }
+    },
+    "target_clearance": 0.1,
+    "board": {
+      "ref": "USB1",
+      "pcb": "PCB1",
+      "mouth_point": [
+        -0.808,
+        11.43
+      ],
+      "facing": [
+        -1.0,
+        0.0
+      ],
+      "outward_normal": [
+        -1.0,
+        0.0
+      ]
+    },
+    "resolved": {
+      "method": "static",
+      "pcb": "PCB1",
+      "ref": "USB1",
+      "footprint": "USB-C-SMD_TYPE-C-6PIN-2MD-073",
+      "device": "TYPE-C 16PIN 2MD(073)",
+      "manufacturer": "SHOU HAN(首韩)",
+      "manufacturer_part": "TYPE-C 16PIN 2MD(073)",
+      "supplier_part": "C2765186",
+      "edge_distances": {
+        "left_mm": 4.167,
+        "right_mm": 49.173,
+        "bottom_mm": 11.43,
+        "top_mm": 11.43,
+        "inside": true,
+        "note": "到板框外接矩形的轴向距离；实际装配前请结合器件图纸与封装原点确认母座口方向。"
+      },
+      "outline": {
+        "type": "rect",
+        "points_mm": [
+          [
+            0.0,
+            22.86
+          ],
+          [
+            53.34,
+            22.86
+          ],
+          [
+            53.34,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "bbox_mm": [
+          0.0,
+          0.0,
+          53.34,
+          22.86
+        ],
+        "width_mm": 53.34,
+        "height_mm": 22.86,
+        "corner_radius_mm": 1.143
+      }
+    }
+  },
+  "components": [
+    {
+      "part": "connector",
+      "label": "母座口",
+      "width": {
+        "nominal": 8.94,
+        "lo": 8.94,
+        "hi": 8.94,
+        "tol": 0.0
+      },
+      "height": {
+        "nominal": 3.16,
+        "lo": 3.16,
+        "hi": 3.16,
+        "tol": 0.0
+      },
+      "applies": true,
+      "note": "",
+      "x": {
+        "axis": "x",
+        "hole": {
+          "nominal": 10.0,
+          "lo": 10.0,
+          "hi": 10.0,
+          "tol": 0.0
+        },
+        "part": {
+          "nominal": 8.94,
+          "lo": 8.94,
+          "hi": 8.94,
+          "tol": 0.0
+        },
+        "offset": {
+          "nominal": 0.1,
+          "lo": 0.1,
+          "hi": 0.1,
+          "tol": 0.0
+        },
+        "margin": {
+          "nominal": 0.43,
+          "lo": 0.43,
+          "hi": 0.43,
+          "tol": 0.0
+        },
+        "target": 0.1,
+        "status": "pass",
+        "status_label": "满足设定余量"
+      },
+      "y": {
+        "axis": "y",
+        "hole": {
+          "nominal": 4.2,
+          "lo": 4.2,
+          "hi": 4.2,
+          "tol": 0.0
+        },
+        "part": {
+          "nominal": 3.16,
+          "lo": 3.16,
+          "hi": 3.16,
+          "tol": 0.0
+        },
+        "offset": {
+          "nominal": 0.05,
+          "lo": 0.05,
+          "hi": 0.05,
+          "tol": 0.0
+        },
+        "margin": {
+          "nominal": 0.47,
+          "lo": 0.47,
+          "hi": 0.47,
+          "tol": 0.0
+        },
+        "target": 0.1,
+        "status": "pass",
+        "status_label": "满足设定余量"
+      },
+      "status": "pass",
+      "status_label": "满足设定余量",
+      "suggestions": []
+    },
+    {
+      "part": "metal_head",
+      "label": "金属头",
+      "width": {
+        "nominal": 8.3,
+        "lo": 8.3,
+        "hi": 8.3,
+        "tol": 0.0
+      },
+      "height": {
+        "nominal": 2.4,
+        "lo": 2.4,
+        "hi": 2.4,
+        "tol": 0.0
+      },
+      "applies": true,
+      "note": "",
+      "x": {
+        "axis": "x",
+        "hole": {
+          "nominal": 10.0,
+          "lo": 10.0,
+          "hi": 10.0,
+          "tol": 0.0
+        },
+        "part": {
+          "nominal": 8.3,
+          "lo": 8.3,
+          "hi": 8.3,
+          "tol": 0.0
+        },
+        "offset": {
+          "nominal": 0.1,
+          "lo": 0.1,
+          "hi": 0.1,
+          "tol": 0.0
+        },
+        "margin": {
+          "nominal": 0.75,
+          "lo": 0.75,
+          "hi": 0.75,
+          "tol": 0.0
+        },
+        "target": 0.1,
+        "status": "pass",
+        "status_label": "满足设定余量"
+      },
+      "y": {
+        "axis": "y",
+        "hole": {
+          "nominal": 4.2,
+          "lo": 4.2,
+          "hi": 4.2,
+          "tol": 0.0
+        },
+        "part": {
+          "nominal": 2.4,
+          "lo": 2.4,
+          "hi": 2.4,
+          "tol": 0.0
+        },
+        "offset": {
+          "nominal": 0.05,
+          "lo": 0.05,
+          "hi": 0.05,
+          "tol": 0.0
+        },
+        "margin": {
+          "nominal": 0.85,
+          "lo": 0.85,
+          "hi": 0.85,
+          "tol": 0.0
+        },
+        "target": 0.1,
+        "status": "pass",
+        "status_label": "满足设定余量"
+      },
+      "status": "pass",
+      "status_label": "满足设定余量",
+      "suggestions": []
+    }
+  ],
+  "cables": [
+    {
+      "id": "宽线A（s 公差）",
+      "s": {
+        "nominal": 0.51,
+        "lo": 0.48,
+        "hi": 0.54,
+        "tol": 0.03
+      },
+      "front_position": {
+        "nominal": -0.01,
+        "lo": -0.09,
+        "hi": 0.07,
+        "tol": 0.08
+      },
+      "axial": {
+        "state": "uncertain",
+        "label": "护套前缘相对壳外表面为 -0.01 mm，公差范围 [-0.09, 0.07] 跨越 0，待复核",
+        "status": "review",
+        "status_label": "临界待复核",
+        "nominal": -0.01,
+        "lo": -0.09,
+        "hi": 0.07
+      },
+      "segments": [
+        {
+          "index": 0,
+          "from": {
+            "nominal": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "tol": 0.0
+          },
+          "to": null,
+          "width": {
+            "nominal": 11.0,
+            "lo": 11.0,
+            "hi": 11.0,
+            "tol": 0.0
+          },
+          "height": {
+            "nominal": 4.8,
+            "lo": 4.8,
+            "hi": 4.8,
+            "tol": 0.0
+          },
+          "overlaps_wall": "possible",
+          "x": {
+            "axis": "x",
+            "hole": {
+              "nominal": 10.0,
+              "lo": 10.0,
+              "hi": 10.0,
+              "tol": 0.0
+            },
+            "part": {
+              "nominal": 11.0,
+              "lo": 11.0,
+              "hi": 11.0,
+              "tol": 0.0
+            },
+            "offset": {
+              "nominal": 0.1,
+              "lo": 0.1,
+              "hi": 0.1,
+              "tol": 0.0
+            },
+            "margin": {
+              "nominal": -0.6,
+              "lo": -0.6,
+              "hi": -0.6,
+              "tol": 0.0
+            },
+            "target": 0.1,
+            "status": "blocked",
+            "status_label": "确定受阻"
+          },
+          "y": {
+            "axis": "y",
+            "hole": {
+              "nominal": 4.2,
+              "lo": 4.2,
+              "hi": 4.2,
+              "tol": 0.0
+            },
+            "part": {
+              "nominal": 4.8,
+              "lo": 4.8,
+              "hi": 4.8,
+              "tol": 0.0
+            },
+            "offset": {
+              "nominal": 0.05,
+              "lo": 0.05,
+              "hi": 0.05,
+              "tol": 0.0
+            },
+            "margin": {
+              "nominal": -0.35,
+              "lo": -0.35,
+              "hi": -0.35,
+              "tol": 0.0
+            },
+            "target": 0.1,
+            "status": "blocked",
+            "status_label": "确定受阻"
+          },
+          "status": "review",
+          "status_label": "临界待复核",
+          "note": "该段可能进入孔口（位置受公差影响），待复核"
+        }
+      ],
+      "status": "review",
+      "status_label": "临界待复核",
+      "first_blocking_location": null,
+      "findings": [
+        "护套前缘相对壳外表面为 -0.01 mm，公差范围 [-0.09, 0.07] 跨越 0，待复核",
+        "护套第 1 段：该段可能进入孔口（位置受公差影响），待复核（临界待复核）"
+      ],
+      "suggestions": [
+        {
+          "kind": "axial_clearance",
+          "text": "需要确认护套前缘是否进入孔口：可增大内缩 d（或减小 s），使 d − s 的整个公差范围都大于 0"
+        },
+        {
+          "kind": "enlarge_opening",
+          "part": "护套第 1 段",
+          "axis": "x",
+          "axis_label": "宽度",
+          "current_hole_nominal": 10.0,
+          "required_hole_at_least": 11.4,
+          "delta": 1.4,
+          "text": "护套第 1 段在宽度方向需要开孔 ≥ 11.4 mm（当前 10.0 mm，需增加 1.4 mm）"
+        },
+        {
+          "kind": "enlarge_opening",
+          "part": "护套第 1 段",
+          "axis": "y",
+          "axis_label": "高度",
+          "current_hole_nominal": 4.2,
+          "required_hole_at_least": 5.1,
+          "delta": 0.9,
+          "text": "护套第 1 段在高度方向需要开孔 ≥ 5.1 mm（当前 4.2 mm，需增加 0.9 mm）"
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "cable": "宽线A（s 公差）",
+      "kind": "axial_clearance",
+      "text": "需要确认护套前缘是否进入孔口：可增大内缩 d（或减小 s），使 d − s 的整个公差范围都大于 0"
+    },
+    {
+      "cable": "宽线A（s 公差）",
+      "kind": "enlarge_opening",
+      "part": "护套第 1 段",
+      "axis": "x",
+      "axis_label": "宽度",
+      "current_hole_nominal": 10.0,
+      "required_hole_at_least": 11.4,
+      "delta": 1.4,
+      "text": "护套第 1 段在宽度方向需要开孔 ≥ 11.4 mm（当前 10.0 mm，需增加 1.4 mm）"
+    },
+    {
+      "cable": "宽线A（s 公差）",
+      "kind": "enlarge_opening",
+      "part": "护套第 1 段",
+      "axis": "y",
+      "axis_label": "高度",
+      "current_hole_nominal": 4.2,
+      "required_hole_at_least": 5.1,
+      "delta": 0.9,
+      "text": "护套第 1 段在高度方向需要开孔 ≥ 5.1 mm（当前 4.2 mm，需增加 0.9 mm）"
+    }
+  ],
+  "notes": [],
+  "first_blocking_location": null,
+  "simplified": {
+    "connector_only": {
+      "status": "pass",
+      "label": "仅按母座外形判断：满足设定余量",
+      "misses_shield_block": true
+    },
+    "max_shield": {
+      "status": "insufficient",
+      "label": "按最宽护套一律扩孔需要 11.40 × 5.10 mm",
+      "required_width": 11.4,
+      "required_height": 5.1,
+      "overly_strict": false
+    }
+  }
+}

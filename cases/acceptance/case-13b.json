@@ -1,0 +1,46 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "13b 弯头线",
+  "description": "弯头线超出首版直头直插范围。",
+  "units": "mm",
+  "assembly": {
+    "d": 0.5,
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "right_angle",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "细线",
+      "s": 0.25,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 9.4,
+            "height": 3.7
+          }
+        ]
+      }
+    }
+  ]
+}

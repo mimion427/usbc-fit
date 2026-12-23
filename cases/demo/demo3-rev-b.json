@@ -1,0 +1,71 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "演示 3b 改版后（board-rev-b）",
+  "description": "board-rev-b：USB1 向内移动 0.45 mm；保持同一外壳后护套需进入 0.15 mm，受阻。",
+  "units": "mm",
+  "assembly": {
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线A",
+      "s": 0.8,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ],
+  "board": {
+    "project": "../../examples/board-rev-b",
+    "pcb": "PCB1",
+    "ref": "USB1",
+    "layout": "static",
+    "connector": {
+      "mouth_offset_local": [
+        0.0,
+        -4.975
+      ],
+      "facing_local": [
+        0.0,
+        -1.0
+      ]
+    },
+    "shell_outer_surface": {
+      "point": [
+        -1.308,
+        11.43
+      ],
+      "outward_normal": [
+        -1.0,
+        0.0
+      ]
+    }
+  }
+}

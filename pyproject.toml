@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usbc-fit"
+version = "0.1.0"
+description = "USB-C plug vs enclosure opening fit checker for JLCEDA Pro projects"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "usbc-fit contributors" }]
+dependencies = []
+
+[project.scripts]
+usbc-fit = "usbc_fit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

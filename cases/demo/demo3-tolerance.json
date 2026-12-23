@@ -1,0 +1,78 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "演示 3c 公差临界",
+  "description": "d=0.50±0.05、s=0.51±0.03：d−s 跨越 0，必须给待复核，不能只按名义值报通过。",
+  "units": "mm",
+  "assembly": {
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1,
+    "d": {
+      "nominal": 0.5,
+      "tol": 0.05
+    }
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线A（s 公差）",
+      "s": {
+        "nominal": 0.51,
+        "tol": 0.03
+      },
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ],
+  "board": {
+    "project": "../../examples/board-rev-a",
+    "pcb": "PCB1",
+    "ref": "USB1",
+    "layout": "static",
+    "connector": {
+      "mouth_offset_local": [
+        0.0,
+        -4.975
+      ],
+      "facing_local": [
+        0.0,
+        -1.0
+      ]
+    },
+    "shell_outer_surface": {
+      "point": [
+        -1.308,
+        11.43
+      ],
+      "outward_normal": [
+        -1.0,
+        0.0
+      ]
+    }
+  }
+}

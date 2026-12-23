@@ -1,0 +1,46 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "06 改板复查（母座后退 0.45）",
+  "description": "固定外壳与线 A，母座后退到 d=0.95 后护套需进入 0.15 mm，受阻。",
+  "units": "mm",
+  "assembly": {
+    "d": 0.95,
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线A",
+      "s": 0.8,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ]
+}

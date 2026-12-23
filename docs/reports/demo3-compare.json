@@ -1,0 +1,69 @@
+{
+  "schema": "usbc-fit-compare/v1",
+  "ok": true,
+  "name_before": "演示 3a 改版前（board-rev-a）",
+  "name_after": "演示 3b 改版后（board-rev-b）",
+  "board": {
+    "ref": "USB1",
+    "pcb": "PCB1"
+  },
+  "changes": [
+    {
+      "item": "d",
+      "label": "母座内缩距离 d",
+      "before": 0.5,
+      "after": 0.95,
+      "delta": 0.45,
+      "text": "母座内缩距离 d 从 0.500 mm 变为 0.950 mm（+0.450 mm）"
+    }
+  ],
+  "overall": {
+    "before_status": "pass",
+    "before_label": "满足设定余量",
+    "after_status": "blocked",
+    "after_label": "确定受阻",
+    "change": "degraded"
+  },
+  "cables": [
+    {
+      "id": "宽线A",
+      "before_status": "pass",
+      "before_label": "满足设定余量",
+      "after_status": "blocked",
+      "after_label": "确定受阻",
+      "change": "degraded",
+      "before_front_position": -0.3,
+      "after_front_position": 0.15,
+      "before_location": null,
+      "after_location": "护套第 1 段前缘与壳外表面（孔口）",
+      "extra_changes": [],
+      "suggestions": [
+        {
+          "kind": "enlarge_opening",
+          "part": "护套第 1 段",
+          "axis": "x",
+          "axis_label": "宽度",
+          "current_hole_nominal": 10.0,
+          "required_hole_at_least": 11.4,
+          "delta": 1.4,
+          "text": "护套第 1 段在宽度方向需要开孔 ≥ 11.4 mm（当前 10.0 mm，需增加 1.4 mm）"
+        },
+        {
+          "kind": "enlarge_opening",
+          "part": "护套第 1 段",
+          "axis": "y",
+          "axis_label": "高度",
+          "current_hole_nominal": 4.2,
+          "required_hole_at_least": 5.1,
+          "delta": 0.9,
+          "text": "护套第 1 段在高度方向需要开孔 ≥ 5.1 mm（当前 4.2 mm，需增加 0.9 mm）"
+        },
+        {
+          "kind": "reduce_recess",
+          "segment": 0,
+          "text": "或把护套第 1 段留在壳外：内缩 d 需 ≤ 0.8 mm（当前 0.95，需减小 0.15 mm）"
+        }
+      ]
+    }
+  ]
+}

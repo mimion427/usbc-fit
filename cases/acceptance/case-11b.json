@@ -1,0 +1,45 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "11b 缺接口方向",
+  "description": "删除接口方向字段，应精确指出缺项。",
+  "units": "mm",
+  "assembly": {
+    "d": 0.5,
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "细线",
+      "s": 0.25,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 9.4,
+            "height": 3.7
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "演示 2b 双向改孔",
+  "description": "沿用宽线 B，把孔改为 11.40 × 5.10 mm；名义模型双向余量各 0.10 mm。",
+  "units": "mm",
+  "assembly": {
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 11.4,
+      "height": 5.1,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线B",
+      "s": 0.25,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ],
+  "board": {
+    "project": "../../examples/board-rev-a",
+    "pcb": "PCB1",
+    "ref": "USB1",
+    "layout": "static",
+    "connector": {
+      "mouth_offset_local": [
+        0.0,
+        -4.975
+      ],
+      "facing_local": [
+        0.0,
+        -1.0
+      ]
+    },
+    "shell_outer_surface": {
+      "point": [
+        -1.308,
+        11.43
+      ],
+      "outward_normal": [
+        -1.0,
+        0.0
+      ]
+    }
+  }
+}

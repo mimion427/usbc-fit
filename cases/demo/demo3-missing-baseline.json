@@ -1,0 +1,61 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "演示 3d 缺安装基准",
+  "description": "删除外壳基准且不提供 d：应精确指出缺安装基准，并禁止自动改版对比。",
+  "units": "mm",
+  "assembly": {
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线A",
+      "s": 0.8,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ],
+  "board": {
+    "project": "../../examples/board-rev-a",
+    "pcb": "PCB1",
+    "ref": "USB1",
+    "layout": "static",
+    "connector": {
+      "mouth_offset_local": [
+        0.0,
+        -4.975
+      ],
+      "facing_local": [
+        0.0,
+        -1.0
+      ]
+    }
+  }
+}

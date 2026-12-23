@@ -1,0 +1,80 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "12 方向与平移",
+  "description": "board 坐标下 -90° 与 270° 等价；整体平移后相对结果不变；仅移动板而保留壳位置必须重算。",
+  "units": "mm",
+  "assembly": {
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 10.0,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线A",
+      "s": 0.8,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ],
+  "board": {
+    "pcb": "PCB1",
+    "outline": {
+      "type": "rect",
+      "x": 85.0,
+      "y": 40.0,
+      "width": 30.0,
+      "height": 20.0
+    },
+    "connector": {
+      "ref": "J1",
+      "x": 100.0,
+      "y": 50.0,
+      "rotation_deg": -90.0,
+      "side": "top",
+      "mouth_offset_local": [
+        0.0,
+        -4.975
+      ],
+      "facing_local": [
+        0.0,
+        -1.0
+      ]
+    },
+    "shell_outer_surface": {
+      "point": [
+        94.525,
+        50.0
+      ],
+      "outward_normal": [
+        -1.0,
+        0.0
+      ]
+    }
+  }
+}

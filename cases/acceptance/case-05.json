@@ -1,0 +1,46 @@
+{
+  "schema": "usbc-fit-case/v1",
+  "name": "05 仅加宽孔",
+  "description": "只把孔宽加到 11.40，水平 0.10 但竖直仍 -0.35，不得报通过。",
+  "units": "mm",
+  "assembly": {
+    "d": 0.5,
+    "wall": {
+      "type": "flat",
+      "thickness": 1.2
+    },
+    "opening": {
+      "shape": "rect",
+      "width": 11.4,
+      "height": 4.2,
+      "offset_x": 0.1,
+      "offset_y": 0.05
+    },
+    "target_clearance": 0.1
+  },
+  "connector": {
+    "plug_style": "straight",
+    "mouth_width": 8.94,
+    "mouth_height": 3.16
+  },
+  "metal_head": {
+    "width": 8.3,
+    "height": 2.4
+  },
+  "cables": [
+    {
+      "id": "宽线B",
+      "s": 0.25,
+      "shield": {
+        "segments": [
+          {
+            "from": 0.0,
+            "to": null,
+            "width": 11.0,
+            "height": 4.8
+          }
+        ]
+      }
+    }
+  ]
+}
