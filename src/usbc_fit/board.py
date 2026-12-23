@@ -31,7 +31,7 @@ _USB_C_PATTERNS = [
 
 def locate_project(path: str | Path) -> tuple[Path, Path]:
     """Return ``(eprj3_index_file, project_root)`` for a folder project."""
-    p = Path(path)
+    p = Path(path).resolve()
     if not p.exists():
         raise FileNotFoundError(f"工程路径不存在：{p}")
     if p.is_dir():
@@ -452,7 +452,7 @@ def _inspect_cli(index: Path, root: Path, *, pcb: str | None, ref: str | None, l
 
         exe = find_lceda(lceda)
         with LcedaSession(exe, index) as sess:
-            val = sess.invoke(_wait_js(), 90000)
+            val = sess.invoke(_wait_js(), 180000)
             pcbs = val.get("pcbs", [])
             available = [{"name": p.get("name"), "uuid": p.get("uuid")} for p in pcbs]
             chosen = None

@@ -146,9 +146,9 @@ class LcedaSession:
 
 _WAIT_READY_JS = """
 let ready = false;
-for (let i = 0; i < 30 && !ready; i++) {
+for (let i = 0; i < 40 && !ready; i++) {
   ready = await eda.dmt_Project.waitForReady(undefined, 3000);
-  if (!ready) await new Promise(r => setTimeout(r, 500));
+  if (!ready) await new Promise(r => setTimeout(r, 1000));
 }
 if (!ready) throw new Error('工程在等待时间内未就绪');
 const pcbs = await eda.dmt_Pcb.getAllPcbsInfo();
@@ -206,7 +206,7 @@ return {{ pcb, comps, outlines }};
 def list_pcbs_via_cli(project: str | Path, lceda: str | None = None) -> list[dict]:
     exe = find_lceda(lceda)
     with LcedaSession(exe, project) as sess:
-        value = sess.invoke(_WAIT_READY_JS, 90000)
+        value = sess.invoke(_WAIT_READY_JS, 180000)
     return value.get("pcbs", [])
 
 
@@ -214,7 +214,7 @@ def read_pcb_via_cli(project: str | Path, pcb_name: str, lceda: str | None = Non
     """Read one PCB document through the running editor API (read-only)."""
     exe = find_lceda(lceda)
     with LcedaSession(exe, project) as sess:
-        value = sess.invoke(_WAIT_READY_JS, 90000)
+        value = sess.invoke(_WAIT_READY_JS, 180000)
         pcbs = value.get("pcbs", [])
         target = next((p for p in pcbs if p.get("name") == pcb_name), None)
         if target is None:

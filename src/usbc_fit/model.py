@@ -318,14 +318,17 @@ def validate_case(case: dict) -> dict:
                 for key in ("point", "outward_normal"):
                     if key not in surf:
                         missing.append(f"缺少安装基准字段（board.shell_outer_surface.{key}）")
-            try:
-                board_geom = board_geometry(case)
-            except ValueError as exc:
-                msg = str(exc)
-                if "朝向" in msg:
-                    unsupported.append(msg)
-                else:
-                    invalid.append(msg)
+            conn_complete = all(k in conn for k in ("x", "y", "rotation_deg", "mouth_offset_local", "facing_local"))
+            surf_complete = isinstance(surf, dict) and all(k in surf for k in ("point", "outward_normal"))
+            if conn_complete and surf_complete:
+                try:
+                    board_geom = board_geometry(case)
+                except ValueError as exc:
+                    msg = str(exc)
+                    if "朝向" in msg:
+                        unsupported.append(msg)
+                    else:
+                        invalid.append(msg)
             if board_geom is not None and not baseline_ok:
                 baseline_ok = True
             try:
