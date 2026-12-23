@@ -93,111 +93,234 @@ def _margin_cell(detail: dict | None) -> str:
     return f"{escape(text)} {_badge(detail['status'], detail['status_label'])}"
 
 
-def _svg_cross_section(result: dict, cable: dict) -> str:
-    """Side-view schematic along the insertion axis for one cable."""
+def _seg_color(status: str, overlaps: str) -> tuple[str, str]:
+    if overlaps == "no":
+        return "#eef3f6", "#7b93a3"
+    return {
+        "blocked": ("#fde8e6", "#b42318"),
+        "review": ("#fdf2dc", "#b45309"),
+        "insufficient": ("#fdf2dc", "#b45309"),
+        "pass": ("#e7f6ec", "#15803d"),
+    }.get(status, ("#eef3f6", "#5b7284"))
+
+
+def _svg_cross_section(result: dict, cable: dict, uid: int = 0) -> str:
+    """Two-panel technical illustration: axial section + opening front view."""
     base = result["baseline"]
     if not base:
         return ""
     d = base["d"]["nominal"]
     t = base["wall_thickness"]["nominal"]
     p = cable["front_position"]["nominal"]
+    hole_w = base["opening"]["width"]["nominal"]
+    hole_h = base["opening"]["height"]["nominal"]
+    offset_x = base["opening"]["offset_x"]["nominal"]
+    offset_y = base["opening"]["offset_y"]["nominal"]
+    comps = {c["part"]: c for c in result.get("components", [])}
+    conn_w = comps["connector"]["width"]["nominal"] if "connector" in comps else 8.94
+    conn_h = comps["connector"]["height"]["nominal"] if "connector" in comps else 3.16
+    metal_w = comps["metal_head"]["width"]["nominal"] if "metal_head" in comps else 8.30
+    metal_h = comps["metal_head"]["height"]["nominal"] if "metal_head" in comps else 2.40
 
     segs = cable["segments"]
-    left_extent = 2.2
+    W, H = 920, 362
+    LEFT_X0, LEFT_X1 = 44, 612
+    cy = 184
+    plots = []
+    plots.append(f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="插接截面与孔口正视图">')
+    plots.append(
+        f'<defs>'
+        f'<pattern id="hatch{uid}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        f'<line x1="0" y1="0" x2="0" y2="7" stroke="#a9bac6" stroke-width="1.1"/></pattern>'
+        f'<marker id="arrE{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        f'<path d="M0,0 L10,5 L0,10 z" fill="#5b7284"/></marker>'
+        f'<marker id="arrS{uid}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        f'<path d="M10,0 L0,5 L10,10 z" fill="#5b7284"/></marker>'
+        f'</defs>'
+    )
+
+    # ---------------- geometry of the axial panel ----------------
+    max_extent = 0.4
     for s in segs:
         if s["to"] is not None:
-            left_extent = max(left_extent, s["to"]["nominal"] + 0.6)
-    xmin = min(p - left_extent, -1.2)
-    xmax = max(d, t, 0.0) + 1.5
-    W, H = 880, 236
-    pad = 52
-    sx = (W - 2 * pad) / (xmax - xmin)
+            max_extent = max(max_extent, s["to"]["nominal"])
+    xmin = min(p - max(1.9, max_extent + 0.5), -1.2)
+    xmax = max(d + 2.0, t + 0.8, 1.6)
+    sx = (LEFT_X1 - LEFT_X0) / (xmax - xmin)
 
     def X(v: float) -> float:
-        return pad + (v - xmin) * sx
+        return LEFT_X0 + (v - xmin) * sx
 
-    cy = 138
-    hole_h = base["opening"]["height"]["nominal"] or 4.2
-    vy = 46.0 / max(hole_h, 0.1)
+    max_h = max(hole_h, conn_h, metal_h, max(s["height"]["nominal"] for s in segs))
+    vy = 108.0 / max(max_h, 0.1)
 
-    parts = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="插接截面示意">']
-    wt = 24
-    # wall blocks (above and below the opening)
-    parts.append(f'<rect x="{X(0):.1f}" y="{cy - 46 - wt:.1f}" width="{max(t * sx, 2):.1f}" height="{wt}" fill="#cfd9df"/>')
-    parts.append(f'<rect x="{X(0):.1f}" y="{cy + 46:.1f}" width="{max(t * sx, 2):.1f}" height="{wt}" fill="#cfd9df"/>')
-    parts.append(
-        f'<text x="{X(t / 2):.1f}" y="{cy - 46 - 8:.1f}" font-size="10.5" fill="#5b7284" text-anchor="middle">'
-        f'壁厚 t={t:.2f}</text>'
+    plots.append('<text x="24" y="24" font-size="12.5" font-weight="700" fill="#173042">① 轴向截面（沿插接方向）</text>')
+    plots.append(f'<text x="636" y="24" font-size="11.5" fill="#7a4b9b" text-anchor="end">护套前缘 p = d − s = {p:.2f} mm</text>')
+    plots.append(f'<line x1="{LEFT_X0 - 8}" y1="{cy}" x2="{LEFT_X1 + 8}" y2="{cy}" stroke="#c9d6de" stroke-width="1" stroke-dasharray="9 5"/>')
+
+    # wall blocks with hatch
+    hole_px = hole_h * vy
+    wall_out = 24.0
+    wx1, wx2 = X(0.0), X(t)
+    wt = max(wx2 - wx1, 3.0)
+    plots.append(
+        f'<rect x="{wx1:.1f}" y="{cy - hole_px / 2 - wall_out:.1f}" width="{wt:.1f}" height="{wall_out:.1f}" '
+        f'fill="url(#hatch{uid})" stroke="#7b93a3" stroke-width="1.2"/>'
     )
-    # outer / inner surface lines
-    for xv, label in ((0.0, "壳外表面"), (t, "壳内表面")):
-        parts.append(f'<line x1="{X(xv):.1f}" y1="56" x2="{X(xv):.1f}" y2="{H - 34}" stroke="#7b93a3" stroke-dasharray="4 4" stroke-width="1"/>')
-        parts.append(f'<text x="{X(xv):.1f}" y="{H - 14}" font-size="11" fill="#5b7284" text-anchor="middle">{label}</text>')
-    # metal head
-    mh = max(2.4 * vy, 8)
-    left_metal = max(xmin + 0.2, d - 2.4)
-    parts.append(
-        f'<rect x="{X(left_metal):.1f}" y="{cy - mh / 2:.1f}" width="{max((d - left_metal) * sx, 4):.1f}" '
-        f'height="{mh:.1f}" rx="2" fill="#cfe3f3" stroke="#3b7ea1" stroke-width="1"/>'
+    plots.append(
+        f'<rect x="{wx1:.1f}" y="{cy + hole_px / 2:.1f}" width="{wt:.1f}" height="{wall_out:.1f}" '
+        f'fill="url(#hatch{uid})" stroke="#7b93a3" stroke-width="1.2"/>'
     )
-    # connector mouth line
-    parts.append(f'<line x1="{X(d):.1f}" y1="56" x2="{X(d):.1f}" y2="{H - 34}" stroke="#0b7a6b" stroke-width="1.6"/>')
+    plots.append(f'<line x1="{wx1:.1f}" y1="82" x2="{wx1:.1f}" y2="300" stroke="#7b93a3" stroke-width="1.4"/>')
+    plots.append(f'<line x1="{wx2:.1f}" y1="82" x2="{wx2:.1f}" y2="300" stroke="#7b93a3" stroke-width="1.2" stroke-dasharray="4 4"/>')
+    plots.append(f'<text x="{wx1:.1f}" y="316" font-size="11" fill="#5b7284" text-anchor="middle">壳外表面</text>')
+    plots.append(f'<text x="{wx2 + 6:.1f}" y="316" font-size="11" fill="#5b7284" text-anchor="start">壳内表面</text>')
+    plots.append(
+        f'<text x="{wx1 + wt / 2:.1f}" y="{cy - hole_px / 2 - wall_out - 6:.1f}" font-size="10.5" fill="#3f5666" '
+        f'text-anchor="middle" stroke="#fbfdfe" stroke-width="3" paint-order="stroke">壁厚 t={t:.2f}</text>'
+    )
+
+    # metal head (drawn behind shield)
+    metal_left = max(xmin + 0.15, min(p, d - 1.6))
+    metal_h_px = metal_h * vy
+    if d > metal_left:
+        plots.append(
+            f'<rect x="{X(metal_left):.1f}" y="{cy - metal_h_px / 2:.1f}" width="{max((d - metal_left) * sx, 3):.1f}" '
+            f'height="{metal_h_px:.1f}" rx="3" fill="#d7e8f5" stroke="#3b7ea1" stroke-width="1.2"/>'
+        )
     # shield segments
-    colors = {
-        "blocked": ("#f7c9c4", "#b42318"),
-        "review": ("#f8e2b8", "#b45309"),
-        "insufficient": ("#f8e2b8", "#b45309"),
-        "pass": ("#cfe9da", "#15803d"),
-    }
     for s in segs:
         frm = s["from"]["nominal"]
         to = s["to"]["nominal"] if s["to"] is not None else None
         x2 = X(p - frm)
-        x1 = X(p - to) if to is not None else X(xmin + 0.3)
-        x1 = max(x1, pad * 0.35)
+        x1 = X(p - to) if to is not None else LEFT_X0 - 12
+        x1 = max(x1, LEFT_X0 - 10)
         x2 = max(x2, x1 + 2)
         h_px = s["height"]["nominal"] * vy
-        fill, stroke = colors.get(s["status"], ("#e2e8ec", "#5b7284"))
-        parts.append(
+        fill, stroke = _seg_color(s["status"], s["overlaps_wall"])
+        dash = ' stroke-dasharray="5 4"' if s["overlaps_wall"] == "no" else ""
+        plots.append(
             f'<rect x="{x1:.1f}" y="{cy - h_px / 2:.1f}" width="{max(x2 - x1, 2):.1f}" height="{h_px:.1f}" '
-            f'rx="2" fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>'
+            f'rx="4" fill="{fill}" stroke="{stroke}" stroke-width="1.4"{dash}/>'
         )
-        parts.append(
-            f'<text x="{(x1 + x2) / 2:.1f}" y="{cy + h_px / 2 + 14:.1f}" font-size="10" '
-            f'fill="{stroke}" text-anchor="middle">护套第 {s["index"] + 1} 段</text>'
+        label = f'护套 {s["index"] + 1}'
+        if (x2 - x1) > 64:
+            plots.append(
+                f'<text x="{(x1 + x2) / 2:.1f}" y="{cy + 4:.1f}" font-size="11" fill="{stroke}" '
+                f'text-anchor="middle" font-weight="600">{label}</text>'
+            )
+        else:
+            plots.append(
+                f'<text x="{(x1 + x2) / 2:.1f}" y="{cy - h_px / 2 - 7:.1f}" font-size="10.5" fill="{stroke}" '
+                f'text-anchor="middle">{label}</text>'
+            )
+
+    # connector body and mouth line
+    conn_h_px = conn_h * vy
+    conn_disp = min(1.25, max(0.65, xmax - d - 0.35))
+    cx2 = X(d) + conn_disp * sx
+    plots.append(
+        f'<rect x="{X(d):.1f}" y="{cy - conn_h_px / 2:.1f}" width="{max(cx2 - X(d), 6):.1f}" '
+        f'height="{conn_h_px:.1f}" rx="3" fill="#d7efe9" stroke="#0b7a6b" stroke-width="1.2"/>'
+    )
+    if cx2 - X(d) > 38:
+        plots.append(f'<text x="{(X(d) + cx2) / 2:.1f}" y="{cy + 4:.1f}" font-size="11" fill="#0b7a6b" text-anchor="middle" font-weight="600">母座</text>')
+    plots.append(f'<line x1="{X(d):.1f}" y1="82" x2="{X(d):.1f}" y2="300" stroke="#0b7a6b" stroke-width="2"/>')
+    plots.append(
+        f'<text x="{X(d) + 5:.1f}" y="{cy - conn_h_px / 2 - 7:.1f}" font-size="11" fill="#0b7a6b" '
+        f'text-anchor="start" stroke="#fbfdfe" stroke-width="3" paint-order="stroke">母座口</text>'
+    )
+    # shield front marker
+    plots.append(f'<line x1="{X(p):.1f}" y1="82" x2="{X(p):.1f}" y2="300" stroke="#7a4b9b" stroke-width="1.5" stroke-dasharray="3 3"/>')
+
+    # dimension arrows: d on row 44, s on row 70
+    def dim_arrow(xa: float, xb: float, y: float, label: str) -> None:
+        if abs(xb - xa) < 2:
+            xb = xa + 2
+        plots.append(
+            f'<line x1="{xa:.1f}" y1="{y}" x2="{xb:.1f}" y2="{y}" stroke="#5b7284" stroke-width="1.1" '
+            f'marker-start="url(#arrS{uid})" marker-end="url(#arrE{uid})"/>'
         )
-    parts.append(
-        f'<text x="{X((max(left_metal, p) + d) / 2):.1f}" y="{cy - mh / 2 - 4:.1f}" font-size="10.5" '
-        f'fill="#2f6f8f" text-anchor="middle">金属头</text>'
-    )
-    # shield front marker p
-    parts.append(f'<line x1="{X(p):.1f}" y1="56" x2="{X(p):.1f}" y2="{H - 34}" stroke="#7a4b9b" stroke-width="1.2" stroke-dasharray="2 3"/>')
-    # labels: d on the right side of its line, p on the left side of its line
-    d_anchor = "start" if X(d) < W - 130 else "end"
-    d_dx = 4 if d_anchor == "start" else -4
-    parts.append(
-        f'<text x="{X(d) + d_dx:.1f}" y="24" font-size="11" fill="#0b7a6b" text-anchor="{d_anchor}">'
-        f'母座口 d={d:.2f}</text>'
-    )
-    p_anchor = "end" if X(p) > pad + 90 else "start"
-    p_dx = -4 if p_anchor == "end" else 4
-    parts.append(
-        f'<text x="{X(p) + p_dx:.1f}" y="42" font-size="11" fill="#7a4b9b" text-anchor="{p_anchor}">'
-        f'护套前缘 p={p:.2f}</text>'
-    )
-    # s arrow from p to d
-    ya = 44
-    xa, xb = X(p), X(d)
-    if abs(xb - xa) > 14:
-        parts.append(f'<line x1="{xa:.1f}" y1="{ya}" x2="{xb:.1f}" y2="{ya}" stroke="#7a4b9b" stroke-width="1"/>')
-        for x0, sgn in ((xa, 1), (xb, -1)):
-            parts.append(f'<path d="M {x0:.1f} {ya} l {sgn * 5} -3.5 l 0 7 z" fill="#7a4b9b"/>')
-        parts.append(
-            f'<text x="{(xa + xb) / 2:.1f}" y="{ya + 15}" font-size="10.5" fill="#7a4b9b" text-anchor="middle">'
-            f's={cable["s"]["nominal"]:.2f}</text>'
+        plots.append(f'<line x1="{xa:.1f}" y1="{y - 4}" x2="{xa:.1f}" y2="{y + 4}" stroke="#5b7284" stroke-width="1"/>')
+        plots.append(f'<line x1="{xb:.1f}" y1="{y - 4}" x2="{xb:.1f}" y2="{y + 4}" stroke="#5b7284" stroke-width="1"/>')
+        plots.append(
+            f'<text x="{(xa + xb) / 2:.1f}" y="{y - 6}" font-size="11.5" fill="#31495b" text-anchor="middle" font-weight="600">{label}</text>'
         )
-    parts.append("</svg>")
-    return "".join(parts)
+
+    dim_arrow(X(0.0), X(d), 44, f"d = {d:.2f}")
+    s_xa, s_xb = X(p), X(d)
+    if s_xb - s_xa >= 46:
+        dim_arrow(s_xa, s_xb, 70, f"s = {cable['s']['nominal']:.2f}")
+    else:
+        plots.append(f'<line x1="{s_xa:.1f}" y1="62" x2="{s_xb:.1f}" y2="62" stroke="#7a4b9b" stroke-width="1.4"/>')
+        plots.append(f'<text x="{s_xb + 6:.1f}" y="66" font-size="11" fill="#7a4b9b" text-anchor="start">s = {cable["s"]["nominal"]:.2f}</text>')
+
+    # legend bottom-left
+    legend = [
+        ("url(#hatch" + str(uid) + ")", "#7b93a3", "壳壁"),
+        ("#d7e8f5", "#3b7ea1", "金属头"),
+        ("#d7efe9", "#0b7a6b", "母座"),
+        ("#e7f6ec", "#15803d", "满足"),
+        ("#fdf2dc", "#b45309", "临界/不足"),
+        ("#fde8e6", "#b42318", "受阻"),
+    ]
+    lx = 24
+    for fill, stroke, txt in legend:
+        plots.append(f'<rect x="{lx}" y="334" width="12" height="12" rx="2" fill="{fill}" stroke="{stroke}" stroke-width="1.1"/>')
+        plots.append(f'<text x="{lx + 17}" y="344" font-size="10.5" fill="#5b7284">{txt}</text>')
+        lx += 26 + len(txt) * 10.5
+
+    # ---------------- right inset: opening front view ----------------
+    PX, PY, PW, PH = 648, 34, 250, 280
+    plots.append(f'<rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" rx="10" fill="#f7fafc" stroke="#d7e0e6" stroke-width="1"/>')
+    plots.append(f'<text x="{PX + 12}" y="{PY + 20}" font-size="12" font-weight="700" fill="#173042">② 孔口正视</text>')
+    sev = {"blocked": 3, "review": 2, "insufficient": 1, "pass": 0}
+    entering = [s for s in segs if s["overlaps_wall"] != "no"]
+    pool = entering or segs
+    gov = max(pool, key=lambda s: (sev.get(s["status"], 0), s["width"]["nominal"]))
+    part_w = gov["width"]["nominal"]
+    part_h = gov["height"]["nominal"]
+    g_status = gov["status"]
+    g_overlap = gov["overlaps_wall"]
+    g_fill, g_stroke = _seg_color(g_status, g_overlap)
+    if g_overlap == "no":
+        g_fill, g_stroke = "#eef3f6", "#7b93a3"
+
+    span_w = max(hole_w + 2 * offset_x, part_w + 2 * offset_x) + 0.8
+    span_h = max(hole_h + 2 * offset_y, part_h + 2 * offset_y) + 0.8
+    s2 = min((PW - 42) / span_w, 156.0 / span_h)
+    pcx, pcy = PX + PW / 2, PY + 136
+
+    hx = pcx + offset_x * s2
+    hy = pcy - offset_y * s2
+    plots.append(
+        f'<rect x="{hx - hole_w * s2 / 2:.1f}" y="{hy - hole_h * s2 / 2:.1f}" width="{hole_w * s2:.1f}" '
+        f'height="{hole_h * s2:.1f}" rx="3" fill="#ffffff" stroke="#5b7284" stroke-width="1.8"/>'
+    )
+    dash = ' stroke-dasharray="5 4"' if g_overlap == "no" else ""
+    plots.append(
+        f'<rect x="{pcx - part_w * s2 / 2:.1f}" y="{pcy - part_h * s2 / 2:.1f}" width="{part_w * s2:.1f}" '
+        f'height="{part_h * s2:.1f}" rx="3" fill="{g_fill}" fill-opacity="0.72" stroke="{g_stroke}" stroke-width="1.8"{dash}/>'
+    )
+    plots.append(f'<line x1="{pcx - 10}" y1="{pcy}" x2="{pcx + 10}" y2="{pcy}" stroke="#9fb2bf" stroke-width="1"/>')
+    plots.append(f'<line x1="{pcx}" y1="{pcy - 10}" x2="{pcx}" y2="{pcy + 10}" stroke="#9fb2bf" stroke-width="1"/>')
+
+    cap1 = f"孔 {hole_w:.2f}×{hole_h:.2f} · 偏心 ({offset_x:.2f}, {offset_y:.2f})"
+    plots.append(f'<text x="{PX + PW / 2:.1f}" y="{PY + PH - 54}" font-size="10.5" fill="#5b7284" text-anchor="middle">{cap1}</text>')
+    seg_label = f"护套 {gov['index'] + 1}  {part_w:.2f}×{part_h:.2f}"
+    plots.append(f'<text x="{PX + PW / 2:.1f}" y="{PY + PH - 38}" font-size="11" font-weight="600" fill="{g_stroke}" text-anchor="middle">{seg_label}</text>')
+    if g_overlap == "no":
+        plots.append(f'<text x="{PX + PW / 2:.1f}" y="{PY + PH - 20}" font-size="10.5" fill="#5b7284" text-anchor="middle">该段未进入孔口</text>')
+    else:
+        mx = gov["x"]["margin"]["nominal"] if gov.get("x") else None
+        my = gov["y"]["margin"]["nominal"] if gov.get("y") else None
+        if mx is not None and my is not None:
+            cap2 = f"水平 {mx:+.2f} · 竖直 {my:+.2f} mm　{STATUS_LABELS[g_status]}"
+            plots.append(f'<text x="{PX + PW / 2:.1f}" y="{PY + PH - 20}" font-size="10.5" fill="{g_stroke}" text-anchor="middle">{cap2}</text>')
+
+    plots.append('<line x1="640" y1="42" x2="640" y2="320" stroke="#e1e9ee" stroke-width="1"/>')
+    plots.append("</svg>")
+    return "".join(plots)
 
 
 def render_html(result: dict, case: dict | None = None, *, generated_at: str | None = None) -> str:
@@ -310,10 +433,10 @@ def render_html(result: dict, case: dict | None = None, *, generated_at: str | N
     # Cables
     if result.get("cables"):
         out.append('<h2>逐根线材校核</h2>')
-        for cable in result["cables"]:
+        for ci, cable in enumerate(result["cables"]):
             out.append(f'<div class="card cable"><header><h3>线材：{escape(cable["id"])}</h3>{_badge(cable["status"], cable["status_label"])}</header>')
             out.append(f'<p class="small" style="margin:0 0 8px">完全插合间距 s = {_dim_text(cable["s"])} mm · 护套前缘相对壳外表面 p = d − s = {cable["front_position"]["nominal"]:.2f} mm（[{cable["front_position"]["lo"]:.2f}, {cable["front_position"]["hi"]:.2f}]）</p>')
-            out.append(_svg_cross_section(result, cable))
+            out.append(_svg_cross_section(result, cable, ci))
             out.append('<table style="margin-top:10px"><thead><tr><th>护套段</th><th>轴向范围（距护套前缘）</th><th>截面宽 × 高 / mm</th><th>与壳壁关系</th><th>水平余量 / mm</th><th>竖直余量 / mm</th><th>判定</th></tr></thead><tbody>')
             for seg in cable["segments"]:
                 to_txt = "∞" if seg["to"] is None else f'{seg["to"]["nominal"]:.2f}'
